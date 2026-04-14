@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f9;
+        }
+        .slider-container {
+            text-align: center;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        input[type=range] {
+            width: 300px;
+            height: 40px;
+        }
+        h1 { color: #333; }
+        #hien-thi-so {
+            font-size: 40px;
+            color: #007bff;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="slider-container">
+        <h1>Test Gửi Số Về ESP32</h1>
+        
+        <input type="range" id="mySlider" min="0" max="100" value="50" oninput="guiDuLieu(this.value)">
+        
+        <div id="hien-thi-so">50</div>
+    </div>
+
+    <script>
+        function guiDuLieu(giatri) {
+            // 1. Hiển thị số ra màn hình web để dễ nhìn
+            document.getElementById("hien-thi-so").innerText = giatri;
+
+            // 2. Ép kiểu về số nguyên (quan trọng)
+            let soNguyen = parseInt(giatri);
+
+            // 3. Đóng gói lệnh gửi cho E-Ra (Gửi vào chân V1)
+            let message = { type: "write", pin: 1, value: soNguyen };
+            
+            // 4. Bắn dữ liệu ra ngoài hệ thống E-Ra
+            window.parent.postMessage(JSON.stringify(message), '*');
+        }
+    </script>
+
+</body>
+</html>
